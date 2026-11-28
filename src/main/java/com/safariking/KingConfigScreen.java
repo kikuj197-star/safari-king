@@ -23,6 +23,7 @@ public final class KingConfigScreen extends Screen {
 
     @Override
     protected void init() {
+        featureButtons.clear();
         KingConfig config = SafariKingMod.CONFIG;
         int totalWidth = Math.min(500, width - 30);
         int gap = 12;
@@ -79,8 +80,9 @@ public final class KingConfigScreen extends Screen {
                 value -> config.pangolin = value);
         addFeature(right, firstY + 128, columnWidth, "Torrhus: Hideonsun", config.hideonsun,
                 value -> config.hideonsun = value);
-        addFeature(right, firstY + 152, columnWidth, "Crystal Hollows: Structure Chests",
-                config.crystalHollowsStructureChests, value -> config.crystalHollowsStructureChests = value);
+        addRenderableWidget(Button.builder(Component.literal("Crystal Hollows settings..."), button ->
+                minecraft.setScreen(new CrystalHollowsConfigScreen(this)))
+                .bounds(right, firstY + 152, columnWidth, BUTTON_HEIGHT).build());
         addFeature(right, firstY + 176, columnWidth, "Glacial Cave: Frozen Treasures",
                 config.frozenTreasures, value -> config.frozenTreasures = value);
 
@@ -103,6 +105,7 @@ public final class KingConfigScreen extends Screen {
                     SafariKingMod.CONFIG.save();
                     HighlightTargetTracker.reset();
                     CrystalHollowsChestTracker.reset();
+                    CrystalHollowsExplorer.reset();
                 }));
         featureButtons.add(button);
     }

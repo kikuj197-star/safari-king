@@ -35,6 +35,7 @@ public final class KingLocationTracker {
     }
 
     private static void onLocation(ClientboundLocationPacket packet) {
+        CrystalHollowsExplorer.reset();
         String mode = packet.getMode().orElse("").toLowerCase(Locale.ROOT);
         String map = packet.getMap().orElse("").toLowerCase(Locale.ROOT);
         safari = mode.equals("safari") || map.contains("critter safari") || map.equals("safari");
@@ -102,6 +103,7 @@ public final class KingLocationTracker {
     }
 
     public static void reset() {
+        CrystalHollowsExplorer.reset();
         safari = false;
         galatea = false;
         torrhus = false;

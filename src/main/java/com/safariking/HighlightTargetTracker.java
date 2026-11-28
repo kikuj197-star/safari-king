@@ -50,6 +50,9 @@ public final class HighlightTargetTracker {
     public static final int UMBER_CORPSE_COLOR = 0xFFAA00;
     public static final int VANGUARD_CORPSE_COLOR = 0x55FFFF;
     public static final int FROZEN_TREASURE_COLOR = 0x55FF55;
+    public static final int PACKED_ICE_TREASURE_COLOR = 0x5555FF;
+    public static final int ENCHANTED_ICE_TREASURE_COLOR = 0xAA55FF;
+    public static final int ENCHANTED_PACKED_ICE_TREASURE_COLOR = 0xFF5555;
     public static final double FORCED_RENDER_DISTANCE = 128.0;
 
     private static final String HIDEYHO_TEXTURE =
@@ -80,7 +83,8 @@ public final class HighlightTargetTracker {
         boolean torrhus = KingLocationTracker.isTorrhus();
         boolean glaciteMineshaft = KingLocationTracker.isGlaciteMineshaft();
         boolean winterIsland = KingLocationTracker.isWinterIsland();
-        if (!safari && !galatea && !torrhus && !glaciteMineshaft && !winterIsland) {
+        boolean crystalHollows = KingLocationTracker.isCrystalHollows();
+        if (!safari && !galatea && !torrhus && !glaciteMineshaft && !winterIsland && !crystalHollows) {
             reset();
             return;
         }
@@ -98,10 +102,19 @@ public final class HighlightTargetTracker {
                     && isFrozenTreasure(stand)) {
                 BlockPos ice = stand.blockPosition().above(2);
                 nextFrozenTreasureBoxes.add(new HighlightBox(
-                        new AABB(ice).inflate(0.002), FROZEN_TREASURE_COLOR));
+                        new AABB(ice).inflate(0.002),
+                        frozenTreasureColor(stand.getItemBySlot(EquipmentSlot.HEAD))));
                 continue;
             } else if (glaciteMineshaft && config.glaciteMineshaftCorpses && entity instanceof ArmorStand stand) {
                 color = corpseColor(stand);
+            } else if (crystalHollows) {
+                CrystalHollowsRules.Target target = CrystalHollowsRules.identify(entityName(entity) + " " + nearbyLabel(entity));
+                if (target != null && switch (target) {
+                    case KEY_GUARDIAN -> config.crystalHollowsKeyGuardian;
+                    case CORLEONE -> config.crystalHollowsCorleone;
+                    case JUNGLE_VILLAGE -> config.crystalHollowsJungleVillage;
+                    case FAIRY_GROTTO -> config.crystalHollowsFairyGrotto;
+                }) color = target.color();
             } else if (entity instanceof ArmorStand) {
                 continue;
             } else if (config.floorDrops && safari && isSafariBiome(zone) && zoneAt(entity) == zone
@@ -236,6 +249,29 @@ public final class HighlightTargetTracker {
         ItemStack helmet = stand.getItemBySlot(EquipmentSlot.HEAD);
         CustomData customData = helmet.get(DataComponents.CUSTOM_DATA);
         return customData == null ? "" : customData.copyTag().getStringOr("id", "");
+    }
+
+    private static int frozenTreasureColor(ItemStack treasure) {
+        // Color by the displayed reward, not the ice block containing it.
+        CustomData customData = treasure.get(DataComponents.CUSTOM_DATA);
+        String itemId = customData == null ? "" : customData.copyTag().getStringOr("id", "");
+        switch (itemId) {
+            case "PACKED_ICE": return PACKED_ICE_TREASURE_COLOR;
+            case "ENCHANTED_ICE": return ENCHANTED_ICE_TREASURE_COLOR;
+            case "ENCHANTED_PACKED_ICE": return ENCHANTED_PACKED_ICE_TREASURE_COLOR;
+        }
+
+        String name = treasure.getHoverName().getString().replaceAll("§.", "")
+                .strip().toLowerCase(Locale.ROOT);
+        if (name.equals("enchanted packed ice")) return ENCHANTED_PACKED_ICE_TREASURE_COLOR;
+        if (name.equals("enchanted ice")) return ENCHANTED_ICE_TREASURE_COLOR;
+
+        // Some display stacks omit SkyBlock IDs and custom names but retain their glint.
+        if (treasure.is(Items.PACKED_ICE) || name.equals("packed ice")) {
+            return treasure.hasFoil() ? ENCHANTED_PACKED_ICE_TREASURE_COLOR : PACKED_ICE_TREASURE_COLOR;
+        }
+        if (treasure.is(Items.ICE) && treasure.hasFoil()) return ENCHANTED_ICE_TREASURE_COLOR;
+        return FROZEN_TREASURE_COLOR;
     }
 
     private static boolean isFrozenTreasure(ArmorStand stand) {
