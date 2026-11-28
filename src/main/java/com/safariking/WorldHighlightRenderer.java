@@ -46,6 +46,18 @@ public final class WorldHighlightRenderer {
         }
         List<HighlightTargetTracker.HighlightBox> chestBoxes = CrystalHollowsChestTracker.boxes();
         if (!chestBoxes.isEmpty()) submitBoxes(context, chestBoxes, XRAY_LINES);
+        List<HighlightTargetTracker.HighlightBox> jasperBoxes = CrystalHollowsExplorer.jasperBoxes();
+        if (!jasperBoxes.isEmpty()) submitBoxes(context, jasperBoxes, XRAY_LINES);
+        List<HighlightTargetTracker.HighlightBox> structureBoxes = CrystalHollowsExplorer.structureBoxes();
+        if (!structureBoxes.isEmpty()) {
+            submitFilledBoxes(context, structureBoxes, XRAY_FILLED_BOX);
+            submitBoxes(context, structureBoxes, XRAY_LINES);
+        }
+        List<HighlightTargetTracker.HighlightBox> lavaBoxes = CrystalHollowsExplorer.lavaBoxes();
+        if (!lavaBoxes.isEmpty()) {
+            submitFilledBoxes(context, lavaBoxes, XRAY_FILLED_BOX);
+            submitBoxes(context, lavaBoxes, XRAY_LINES);
+        }
     }
 
     private static RenderType createXrayLines() {
@@ -83,7 +95,7 @@ public final class WorldHighlightRenderer {
         context.submitNodeCollector().submitCustomGeometry(pose, renderType,
                 (entry, buffer) -> {
                     for (HighlightTargetTracker.HighlightBox box : boxes) {
-                        submitFilledBox(entry, buffer, box.bounds(), 0x5055FF55);
+                        submitFilledBox(entry, buffer, box.bounds(), 0x50000000 | (box.color() & 0xFFFFFF));
                     }
                 });
         pose.popPose();

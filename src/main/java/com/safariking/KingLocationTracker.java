@@ -35,6 +35,7 @@ public final class KingLocationTracker {
     }
 
     private static void onLocation(ClientboundLocationPacket packet) {
+        CrystalHollowsExplorer.reset();
         com.safariking.stats.SafariLocationTracker.onLocation(packet);
         String mode = packet.getMode().orElse("").toLowerCase(Locale.ROOT);
         String map = packet.getMap().orElse("").toLowerCase(Locale.ROOT);
@@ -103,6 +104,7 @@ public final class KingLocationTracker {
     }
 
     public static void reset() {
+        CrystalHollowsExplorer.reset();
         com.safariking.stats.SafariLocationTracker.onGameLogin();
         safari = false;
         galatea = false;

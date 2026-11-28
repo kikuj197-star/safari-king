@@ -1,3 +1,19 @@
+# Safari King 2.2.0
+
+- Glacial Cave treasure blocks now use reward-specific colors: Packed Ice blue, Enchanted Ice purple, and Enchanted Packed Ice red. Identification uses SkyBlock item IDs with name and item-glint fallbacks.
+
+- Added Crystal Hollows structure block highlights for both Key Guardian rooms and both Corleone rooms. Detection works before mobs spawn and highlights the matching blocks through walls.
+- Added Jungle Village building signatures and Odawa/tribe inhabitant highlights.
+- Added Fairy Grotto Jasper block and Butterfly highlights.
+- Added orange through-wall lava surface highlights at Y >= 64. Adjacent surface blocks are merged to reduce rendering overhead.
+- Added a dedicated Crystal Hollows settings tab with independent switches for each feature and the existing structure-chest helper.
+- Scans only loaded sections, with a fixed per-tick budget. Markers are removed when their required blocks change or unload, and cleared when switching servers or leaving Crystal Hollows.
+
+Separate builds for Minecraft 26.2 and 26.3. Safari King includes Safari Critter Stats; install Safari King only.
+
+---
+
+
 # Safari King 2.1.0
 
 - Added up to three teammate rows below the missing-critter HUD, showing the teammate's biome and its shared Safari collection progress.

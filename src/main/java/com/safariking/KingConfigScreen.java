@@ -47,11 +47,12 @@ public final class KingConfigScreen extends Screen {
             SafariLocationTracker.onMasterEnabledChanged(SafariCritterStatsMod.CONFIG.isEnabled());
             HighlightTargetTracker.reset();
             CrystalHollowsChestTracker.reset();
+            CrystalHollowsExplorer.reset();
             rebuildWidgets();
         }).bounds(left + panelWidth - 154, 15, 144, 20).build());
 
-        String[] tabs = {"Stats & HUD", "Safari highlights", "Other areas"};
-        int tabWidth = (panelWidth - 24) / 3;
+        String[] tabs = {"Stats & HUD", "Safari highlights", "Crystal Hollows", "Other areas"};
+        int tabWidth = (panelWidth - 28) / 4;
         for (int i = 0; i < tabs.length; i++) {
             int target = i;
             Button tab = Button.builder(Component.literal(tabs[i]).withStyle(
@@ -93,15 +94,26 @@ public final class KingConfigScreen extends Screen {
             toggle(5, "Scrappy", () -> config.scrappy, value -> config.scrappy = value, "Cavern");
             toggle(6, "Hideonfloor", () -> config.hideonfloor, value -> config.hideonfloor = value, "Forest");
             toggle(7, "Floor Drops", () -> config.floorDrops, value -> config.floorDrops = value, "Only in your current Safari biome");
+        } else if (page == 2) {
+            toggle(0, "Structure chests", () -> config.crystalHollowsStructureChests,
+                    value -> config.crystalHollowsStructureChests = value, "Static reward chests; excludes powder-mining chests");
+            toggle(1, "Key Guardian", () -> config.crystalHollowsKeyGuardian,
+                    value -> config.crystalHollowsKeyGuardian = value, "Gold: fixed structure blocks, including before the Key Guardian spawns");
+            toggle(2, "Fairy Grotto", () -> config.crystalHollowsFairyGrotto,
+                    value -> config.crystalHollowsFairyGrotto = value, "Pink: loaded Jasper blocks and Butterflies mark the grotto");
+            toggle(3, "Jungle Village", () -> config.crystalHollowsJungleVillage,
+                    value -> config.crystalHollowsJungleVillage = value, "Green: village structure blocks, Odawa, Kalhuiki Younglings and Elders");
+            toggle(4, "Boss Corleone", () -> config.crystalHollowsCorleone,
+                    value -> config.crystalHollowsCorleone = value, "Red: fixed structure blocks, including before Boss Corleone spawns");
+            toggle(5, "Lava at Y >= 64", () -> config.crystalHollowsHighLava,
+                    value -> config.crystalHollowsHighLava = value, "Orange: lava surfaces at Y=64 and above, visible through walls");
         } else {
             toggle(0, "Hideonleaf", () -> config.hideonleaf, value -> config.hideonleaf = value, "Galatea");
             toggle(1, "Hideonsun", () -> config.hideonsun, value -> config.hideonsun = value, "Torrhus Canyon");
             toggle(2, "Pangolin", () -> config.pangolin, value -> config.pangolin = value, "Torrhus Canyon");
-            toggle(3, "Structure chests", () -> config.crystalHollowsStructureChests,
-                    value -> config.crystalHollowsStructureChests = value, "Crystal Hollows: excludes powder-mining chests");
-            toggle(4, "Mineshaft corpses", () -> config.glaciteMineshaftCorpses,
+            toggle(3, "Mineshaft corpses", () -> config.glaciteMineshaftCorpses,
                     value -> config.glaciteMineshaftCorpses = value, "Unopened Glacite Mineshaft corpses");
-            toggle(5, "Frozen Treasures", () -> config.frozenTreasures,
+            toggle(4, "Frozen Treasures", () -> config.frozenTreasures,
                     value -> config.frozenTreasures = value, "Glacial Cave: highlight the ice block containing treasure");
         }
         featureButtons.forEach(button -> button.active = config.enabled);
@@ -118,6 +130,7 @@ public final class KingConfigScreen extends Screen {
             SafariKingMod.CONFIG.save();
             HighlightTargetTracker.reset();
             CrystalHollowsChestTracker.reset();
+            CrystalHollowsExplorer.reset();
             clicked.setMessage(toggleText(label, getter.getAsBoolean()));
         }).bounds(x, y, columnWidth, 20).build();
         button.setTooltip(Tooltip.create(Component.literal(description)));
@@ -138,7 +151,8 @@ public final class KingConfigScreen extends Screen {
         graphics.text(font, title, left + 12, 19, GOLD, false);
         graphics.text(font, "Capture. Track. Explore.", left + 12, 37, MUTED, false);
         graphics.fill(left + 8, 89, left + panelWidth - 8, 91, 0xFF29374C);
-        graphics.text(font, page == 0 ? "SAFARI STATISTICS" : page == 1 ? "SAFARI VISUAL HELPERS" : "EXPLORATION HELPERS",
+        graphics.text(font, page == 0 ? "SAFARI STATISTICS" : page == 1 ? "SAFARI VISUAL HELPERS"
+                : page == 2 ? "CRYSTAL HOLLOWS HELPERS" : "EXPLORATION HELPERS",
                 left + 12, 91, TEAL, false);
 
         if (page == 0 && height >= 335) {

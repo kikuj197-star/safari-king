@@ -60,9 +60,11 @@ public final class SafariKingMod implements ClientModInitializer {
         if (!CONFIG.enabled) {
             HighlightTargetTracker.reset();
             CrystalHollowsChestTracker.reset();
+            CrystalHollowsExplorer.reset();
             return;
         }
         HighlightTargetTracker.tick(client);
         CrystalHollowsChestTracker.tick(client);
+        CrystalHollowsExplorer.tick(client);
     }
 }
