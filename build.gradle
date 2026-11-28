@@ -84,3 +84,19 @@ tasks.register('testRenderPipelines', JavaExec) {
     workingDir = layout.buildDirectory.get().asFile
 }
 check.dependsOn testRenderPipelines
+
+tasks.register('testCrystalHollows', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.safariking.CrystalHollowsRulesTest'
+    workingDir = layout.buildDirectory.get().asFile
+}
+check.dependsOn testCrystalHollows
+
+tasks.register('testCrystalStructures', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.safariking.CrystalHollowsStructuresTest'
+    workingDir = layout.buildDirectory.get().asFile
+}
+check.dependsOn testCrystalStructures

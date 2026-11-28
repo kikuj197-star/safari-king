@@ -25,6 +25,11 @@ public final class KingConfig {
     public boolean hideonsun = true;
     public boolean pangolin = true;
     public boolean crystalHollowsStructureChests = true;
+    public boolean crystalHollowsKeyGuardian = true;
+    public boolean crystalHollowsFairyGrotto = true;
+    public boolean crystalHollowsJungleVillage = true;
+    public boolean crystalHollowsCorleone = true;
+    public boolean crystalHollowsHighLava = true;
     public boolean glaciteMineshaftCorpses = true;
     public boolean frozenTreasures = true;
     public boolean hideonfloor = true;

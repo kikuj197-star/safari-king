@@ -49,8 +49,11 @@ With Party responses enabled, your own queries reach Party Chat so teammates can
 - Galatea: Hideonleaf.
 - Torrhus Canyon: Hideonsun and Pangolin.
 - Crystal Hollows: static structure reward chests, excluding powder-mining chests.
+- Crystal Hollows: matching building blocks for the two Key Guardian structures, two Corleone structures and Odawa's Jungle Village, visible through walls before mobs spawn.
+- Fairy Grotto: Jasper blocks and Butterflies, shown in pink.
+- Crystal Hollows lava: orange surface highlights at Y >= 64, visible through walls.
 - Glacite Mineshafts: unopened Lapis, Tungsten, Umber and Vanguard corpses.
-- Glacial Cave: Frozen Treasure ice blocks, with through-wall fill and outline.
+- Glacial Cave: Frozen Treasure ice blocks, with through-wall fill and outline. Packed Ice is blue, Enchanted Ice purple, and Enchanted Packed Ice red; other treasures are green.
 
 Helpers use only entities and blocks already sent to the client. They do not extend the server's entity tracking range. No entity coordinates are persisted after unloading.
 
@@ -58,7 +61,11 @@ Helpers use only entities and blocks already sent to the client. They do not ext
 
 Open `/safariking`, `/sking` or Safari King's Mod Menu settings.
 
-The navy, gold and teal control panel has three tabs: **Stats & HUD**, **Safari highlights**, and **Other areas**. Features have individual switches plus a master switch. Settings save immediately in `config/safari-king.json`.
+The navy, gold and teal control panel has four tabs: **Stats & HUD**, **Safari highlights**, **Crystal Hollows**, and **Other areas**. Features have individual switches plus a master switch. Settings save immediately in `config/safari-king.json`.
+
+The Crystal Hollows tab controls structure chests, Key Guardian (gold), Fairy Grotto (pink), Jungle Village (green), Corleone (red), and high lava (orange) independently. Key Guardian, Corleone and village detection use combinations of fixed building blocks; the markers highlight those blocks, rather than guessed room boundaries. Entity and nameplate highlights provide an additional indicator when mobs are loaded.
+
+Block scans cover loaded chunks within at most twelve chunks of the player, process up to four candidate sections per tick, and prioritize nearby chunks. Structures spanning chunk edges are retried as chunks load. Missing or changed signature blocks remove the corresponding marker. The scanner does not load distant chunks or write locations to disk. Lava surfaces are merged without filling gaps between pools; display limits prioritize the nearest matches.
 
 Use **Move & resize HUD** to drag the HUD and scroll over it to scale from 50% to 250%. The statistics tab also shows capture/shard totals and region progress when there is enough screen space.
 
